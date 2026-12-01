@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { BookingFlow } from "@/components/booking/BookingFlow";
+import { FloatingGlasses } from "@/components/decor/FloatingGlasses";
 
 export const metadata: Metadata = {
   title: "Pide cita",
@@ -9,8 +10,9 @@ export const metadata: Metadata = {
 
 export default function PideCitaPage(props: PageProps<"/pide-cita">) {
   return (
-    <div className="bg-hielo">
-      <div className="mx-auto flex max-w-6xl flex-col gap-7 px-6 pt-10 pb-20">
+    <div className="relative overflow-hidden bg-hielo">
+      <FloatingGlasses />
+      <div className="relative mx-auto flex max-w-6xl flex-col gap-7 px-6 pt-10 pb-20">
         <h1 className="text-[2.5rem] leading-tight font-bold">Pide tu cita</h1>
         {/* Los parámetros ?servicio=&centro= solo se conocen en cada petición */}
         <Suspense fallback={<div className="min-h-96 rounded-3xl bg-white" aria-hidden="true" />}>

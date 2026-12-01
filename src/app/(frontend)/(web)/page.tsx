@@ -1,52 +1,88 @@
 import Image from "next/image";
 import Link from "next/link";
-import { centros, posts, servicios } from "@/lib/data";
+import { centros, equipo, marcas, posts, servicios } from "@/lib/data";
 import { ArrowIcon, ButtonLink, Eyebrow, EyeIcon, PhotoPlaceholder, Pill, SectionTitle } from "@/components/ui";
+import { BrandMarquee } from "@/components/home/BrandMarquee";
 import { QuickBooking } from "@/components/home/QuickBooking";
+
+/** Una sola vez, de grande a pequeño: 1+2+3+4+6+7 = 23 letras de la frase. */
+const FILAS: ({ letras: number; tamano: string; cifra: string } | { raya: "celeste" | "azul" })[] = [
+  { letras: 1, tamano: "text-[9rem] md:text-[13rem]", cifra: "0.1" },
+  { letras: 2, tamano: "text-[5.5rem] md:text-[7.5rem]", cifra: "0.2" },
+  { letras: 3, tamano: "text-[3.75rem] md:text-[5.25rem]", cifra: "0.3" },
+  { raya: "celeste" },
+  { letras: 4, tamano: "text-[2.75rem] md:text-[3.75rem]", cifra: "0.4" },
+  { letras: 6, tamano: "text-[1.85rem] md:text-[2.5rem]", cifra: "0.6" },
+  { raya: "azul" },
+  { letras: 7, tamano: "text-[1.5rem] md:text-[2rem]", cifra: "0.7" },
+];
+
+/** Una fila de relleno, debajo de la frase, con el logo. */
+const RELLENO = { n: 8, alto: "1.15rem", cifra: "1" };
+
+function EyeChart() {
+  const letras = "MIRALAVIDAENPRIMERAFILA".split("");
+  let cursor = 0;
+
+  return (
+    <span aria-hidden="true" className="inline-grid grid-cols-[min(78vw,30rem)_auto] items-center gap-x-4 gap-y-1 font-bold text-azul md:gap-x-8 md:gap-y-2">
+      {FILAS.map((fila, indice) => {
+        if ("raya" in fila) {
+          return (
+            <span key={fila.raya} className="contents">
+              <span className={`my-2 h-1.5 ${fila.raya === "celeste" ? "bg-celeste" : "bg-azul"}`} />
+              <span />
+            </span>
+          );
+        }
+        const trozo = letras.slice(cursor, cursor + fila.letras);
+        cursor += fila.letras;
+        return (
+          <span key={indice} className="contents">
+            <span className={`flex items-center justify-center leading-none ${fila.tamano}`} style={{ gap: "0.28em" }}>
+              {trozo.map((letra, i) => (
+                <span key={i}>{letra}</span>
+              ))}
+            </span>
+            <span className="text-lg font-bold text-gris tabular-nums">{fila.cifra}</span>
+          </span>
+        );
+      })}
+      <span className="contents">
+        <span className="flex items-center justify-center" style={{ gap: "0.35em" }}>
+          {Array.from({ length: RELLENO.n }, (_, i) => (
+            <Image key={i} src="/brand/po.png" alt="" width={121} height={100} className="w-auto" style={{ height: RELLENO.alto }} />
+          ))}
+        </span>
+        <span className="text-lg font-bold text-gris tabular-nums">{RELLENO.cifra}</span>
+      </span>
+    </span>
+  );
+}
 
 export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-white">
-        <div aria-hidden="true" className="absolute -top-30 -right-45 hidden h-180 w-180 rounded-full bg-celeste lg:block" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 pt-20 pb-24 lg:grid-cols-2">
-          <div className="flex flex-col gap-6">
-            <Pill className="text-sm tracking-[0.1em]">CALAHORRA · ARNEDO · LOGROÑO</Pill>
-            <h1 className="text-5xl leading-[0.98] font-bold tracking-tight md:text-[4.25rem]">
-              Mira la vida
-              <br />
-              en primera fila.
-            </h1>
-            <p className="max-w-lg text-xl text-gris">
-              Revisiones completas, gafas y lentillas a tu medida y un equipo cercano en tres centros de La Rioja.
-            </p>
-            <QuickBooking />
-          </div>
-          <div className="relative">
+      <section className="bg-white">
+        <div className="mx-auto flex max-w-5xl flex-col items-center gap-10 px-6 pt-14 pb-20">
+          <h1 className="relative w-fit">
+            <span className="sr-only">Mira la vida en primera fila.</span>
+            <EyeChart />
             <Image
-              src="/img/fachada.jpg"
-              alt="Fachada de primera Ópticos: óptica y audiología"
-              width={1672}
-              height={941}
+              src="/brand/cuno-1996-301.svg"
+              alt="Desde 1996, primera Ópticos"
+              width={132}
+              height={132}
               priority
-              sizes="(min-width: 1024px) 600px, 100vw"
-              className="aspect-[4/5] max-h-145 w-full rounded-[2rem] object-cover"
+              className="absolute top-4 left-0 h-20 w-20 -translate-x-[85%] bg-white md:top-6 md:h-32 md:w-32 md:-translate-x-[108%]"
             />
-            <div className="absolute -top-6 -left-4 h-28 w-28 rounded-full bg-white p-1.5 shadow-[0_10px_30px_rgba(0,75,135,0.18)] md:-top-9 md:-left-9 md:h-33 md:w-33">
-              <Image src="/brand/cuno-1996-301.svg" alt="Desde 1996, primera Ópticos" width={132} height={132} className="h-full w-full" />
-            </div>
-            <div className="absolute bottom-8 left-4 flex items-center gap-3.5 rounded-2xl bg-white px-5 py-4 shadow-[0_10px_30px_rgba(0,75,135,0.18)] md:-left-6">
-              <span aria-hidden="true" className="flex h-11 w-11 items-center justify-center rounded-full bg-azul">
-                <span className="h-3.5 w-3.5 rounded-full bg-celeste" />
-              </span>
-              <span>
-                <strong className="block">Club Primera</strong>
-                <Link href="/club" className="text-[0.9375rem]">
-                  Más información
-                </Link>
-              </span>
-            </div>
+          </h1>
+          <p className="max-w-lg text-center text-xl text-gris">
+            Revisiones completas, gafas y lentillas a tu medida y un equipo cercano en tres centros de La Rioja.
+          </p>
+          <div className="w-full">
+            <QuickBooking />
           </div>
         </div>
       </section>
@@ -71,6 +107,38 @@ export default function Home() {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Marcas */}
+      <section id="marcas" aria-label="Marcas con las que trabajamos" className="scroll-mt-4 border-y border-linea bg-white py-16">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6">
+          <SectionTitle eyebrow="Marcas" title="Las gafas que buscas, en el centro" />
+          <p className="max-w-2xl text-lg text-gris">
+            Más de 3.000 monturas de sol y graduado, el surtido más amplio de La Rioja.
+          </p>
+        </div>
+        <div className="mt-8 text-azul">
+          <BrandMarquee marcas={marcas} />
+        </div>
+      </section>
+
+      {/* Equipo */}
+      <section id="equipo" className="scroll-mt-4 bg-hielo">
+        <div className="mx-auto flex max-w-7xl flex-col gap-10 px-6 py-24">
+          <SectionTitle eyebrow="Equipo" title="Profesionales en los tres centros" />
+          <p className="max-w-2xl text-lg text-gris">
+            Más de 24.000 personas confían en el equipo de ópticos-optometristas y audiología. Formación continua y un trato personal, sin prisas.
+          </p>
+          <ul className="grid gap-5 md:grid-cols-3">
+            {equipo.map((area) => (
+              <li key={area.titulo} className="flex flex-col gap-3 rounded-3xl bg-white p-7">
+                <EyeIcon />
+                <h3 className="text-[1.375rem] leading-tight font-bold">{area.titulo}</h3>
+                <p className="text-gris">{area.texto}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

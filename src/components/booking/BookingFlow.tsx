@@ -7,6 +7,7 @@ import { Field, Check } from "@/components/ui/forms";
 import { Calendar, formatLong } from "./Calendar";
 
 const STEPS = ["Servicio", "Centro", "Día y hora", "Tus datos"] as const;
+const MESES_CORTOS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 
 const optionClass = (selected: boolean) =>
   `cursor-pointer rounded-2xl border-2 text-left text-azul ${selected ? "border-azul bg-hielo" : "border-linea bg-white hover:border-azul"}`;
@@ -43,7 +44,17 @@ export function BookingFlow({ initialServicio, initialCentro }: { initialServici
     go(step + 1);
   }
 
-  const cuando = useMemo(() => (dia && hora ? `${formatLong(dia)} · ${hora}` : "Pendiente"), [dia, hora]);
+  const cuando = useMemo(() => (dia && hora ? `${formatLong(dia)} · ${hora}` : "Por elegir"), [dia, hora]);
+  const cuandoCorto = dia && hora ? `${dia.getDate()} ${MESES_CORTOS[dia.getMonth()]} · ${hora}` : null;
+
+  /** Lo elegido solo sustituye al nombre del paso después de pulsar Continuar. */
+  function elegido(n: number): string | null {
+    if (step <= n) return null;
+    if (n === 1) return s.nombre;
+    if (n === 2) return c.nombreCorto;
+    if (n === 3) return cuandoCorto;
+    return null;
+  }
 
   return (
     <>
@@ -52,6 +63,7 @@ export function BookingFlow({ initialServicio, initialCentro }: { initialServici
           const n = i + 1;
           const current = step === n;
           const done = step > n;
+          const choice = elegido(n);
           return (
             <li
               key={label}
@@ -59,11 +71,18 @@ export function BookingFlow({ initialServicio, initialCentro }: { initialServici
               className={`flex items-center gap-2.5 rounded-full py-2.5 pr-4 pl-2.5 font-bold ${current ? "bg-azul text-white" : "bg-white text-azul"}`}
             >
               <span
-                className={`flex h-7 w-7 items-center justify-center rounded-full text-sm ${current ? "bg-white text-azul" : "bg-hielo text-azul"}`}
+                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm ${current ? "bg-white text-azul" : "bg-hielo text-azul"}`}
               >
                 {done ? "✓" : n}
               </span>
-              {label}
+              {choice ? (
+                <>
+                  <span className="sr-only">{label}: </span>
+                  {choice}
+                </>
+              ) : (
+                label
+              )}
               {done && <span className="sr-only"> (completado)</span>}
             </li>
           );
@@ -183,18 +202,24 @@ export function BookingFlow({ initialServicio, initialCentro }: { initialServici
         </section>
 
         <aside aria-label="Resumen de tu cita" className="flex flex-[1_1_300px] flex-col gap-4.5 rounded-3xl bg-azul p-7 text-white">
-          <h2 className="text-xl font-bold">Tu cita</h2>
-          <dl className="flex flex-col gap-3.5">
-            <Summary label="Servicio" value={`${s.nombre} · ${s.duracion} min`} />
-            <Summary label="Centro" value={c.nombre} />
-            <Summary label="Día y hora" value={cuando} />
-          </dl>
-          <p className="border-t border-white/30 pt-4 text-sm">
-            ¿Prefieres llamar? Llámanos al{" "}
-            <a href={`tel:${c.tel}`} className="font-bold text-white hover:text-white">
-              {c.telefono}
-            </a>
-          </p>
+          <h2 className="text-xl font-bold">{step > 1 ? s.nombre : "Tu cita"}</h2>
+          {step === 1 ? (
+            <p>Cuando pulses Continuar, aquí aparecerá el servicio que has elegido.</p>
+          ) : (
+            <dl className="flex flex-col gap-3.5">
+              <Summary label="Duración" value={`${s.duracion} min`} />
+              <Summary label="Centro" value={step > 2 ? c.nombre : "Por elegir"} />
+              <Summary label="Día y hora" value={step > 3 && dia && hora ? cuando : "Por elegir"} />
+            </dl>
+          )}
+          {step > 2 && (
+            <p className="border-t border-white/30 pt-4 text-sm">
+              ¿Prefieres llamar? Llámanos al{" "}
+              <a href={`tel:${c.tel}`} className="font-bold text-white hover:text-white">
+                {c.telefono}
+              </a>
+            </p>
+          )}
         </aside>
       </div>
     </>

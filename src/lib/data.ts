@@ -27,7 +27,7 @@ export const centros: Centro[] = [
     slug: "logrono",
     nombre: "Logroño · C.C. Parque Rioja",
     nombreCorto: "Logroño",
-    direccion: "Centro Comercial Parque Rioja, Logroño",
+    direccion: "C/ Tejeras, s/n, C.C. Parque Rioja, Logroño",
     telefono: "941 519 264",
     tel: "+34941519264",
     horario: "[HORARIO L–V] · [HORARIO SÁB]",
@@ -38,7 +38,7 @@ export const centros: Centro[] = [
     slug: "calahorra",
     nombre: "Calahorra",
     nombreCorto: "Calahorra",
-    direccion: "[DIRECCIÓN], Calahorra",
+    direccion: "C/ Mártires, 22, Calahorra",
     telefono: "941 136 610",
     tel: "+34941136610",
     horario: "[HORARIO L–V] · [HORARIO SÁB]",
@@ -49,7 +49,7 @@ export const centros: Centro[] = [
     slug: "arnedo",
     nombre: "Arnedo",
     nombreCorto: "Arnedo",
-    direccion: "[DIRECCIÓN], Arnedo",
+    direccion: "C/ Juan Carlos I, 10, Arnedo",
     telefono: "941 384 990",
     tel: "+34941384990",
     horario: "[HORARIO L–V] · [HORARIO SÁB]",
@@ -177,8 +177,72 @@ export const landings: Landing[] = [
   },
 ];
 
+/**
+ * Marcas que aparecen en primeraopticoslarioja.es/nuestras-marcas-de-moda.
+ * Nombres leídos de sus logotipos. Sin repetir los que salen dos veces.
+ */
+export const marcas = [
+  "adidas",
+  "Alexander Wintsch",
+  "Ana Locking",
+  "Bolon",
+  "BOSS",
+  "Carrera",
+  "Cione",
+  "David Beckham",
+  "Dior",
+  "Dsquared2",
+  "Fendi",
+  "First Eyewear",
+  "GIGI Studios",
+  "Gucci",
+  "Guess",
+  "Havaianas",
+  "Jimmy Choo",
+  "Levi's",
+  "Marc Jacobs",
+  "Max Mara",
+  "Missoni",
+  "Moschino",
+  "Oakley",
+  "Polar",
+  "Polaroid",
+  "Ray-Ban",
+  "Safilo",
+  "Stella McCartney",
+  "Stepper",
+  "Swarovski",
+  "Ted Baker",
+  "Timberland",
+  "Tom Ford",
+  "Tom Tailor",
+  "Tommy Hilfiger",
+  "Tous",
+  "Yves Saint Laurent",
+  "Zegna",
+  "ZeroRH+",
+];
+
+/** La web actual no publica nombres del equipo: solo el oficio y los centros. */
+export const equipo = [
+  {
+    titulo: "Óptica y optometría",
+    texto: "Graduación, lentes y seguimiento de la salud visual, con calma y en persona.",
+  },
+  {
+    titulo: "Audiología",
+    texto: "Más de 25 años adaptando audífonos. Los tres centros forman parte de Connecta.",
+  },
+  {
+    titulo: "Asesoramiento",
+    texto: "Más de 3.000 monturas de sol y graduado: el surtido más amplio de La Rioja.",
+  },
+];
+
 export const nav = [
   { label: "Servicios", href: "/#servicios" },
+  { label: "Equipo", href: "/#equipo" },
+  { label: "Marcas", href: "/#marcas" },
   { label: "Centros", href: "/centros" },
   { label: "Club Primera", href: "/club" },
   { label: "Sorteos", href: "/sorteos" },

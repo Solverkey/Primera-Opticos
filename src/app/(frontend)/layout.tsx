@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import "./globals.css";
+import "../globals.css";
 
 const din = localFont({
   src: [
-    { path: "./fonts/ddinpro-400.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/ddinpro-700.woff2", weight: "700", style: "normal" },
+    { path: "../fonts/ddinpro-400.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/ddinpro-700.woff2", weight: "700", style: "normal" },
   ],
   variable: "--font-din",
   display: "swap",

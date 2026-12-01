@@ -18,6 +18,47 @@
   --color-oro: #c9a54e; /* solo Tarjeta Oro */
 
   --font-sans: var(--font-din), "DIN Pro", Arial, sans-serif;
+
+  --animate-flotar-a: flotar-a 14s ease-in-out infinite;
+  --animate-flotar-b: flotar-b 14s ease-in-out infinite;
+  --animate-flotar-c: flotar-c 14s ease-in-out infinite;
+  --animate-marquesina: marquesina 55s linear infinite;
+
+  @keyframes flotar-a {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(14px, -26px, 0);
+    }
+  }
+  @keyframes flotar-b {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(-18px, 20px, 0);
+    }
+  }
+  @keyframes flotar-c {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(10px, 16px, 0);
+    }
+  }
+  @keyframes marquesina {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 @layer base {

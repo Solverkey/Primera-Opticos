@@ -63,7 +63,7 @@ export function Footer() {
             </span>
           ))}
         </div>
-        <FooterLinks title="primera Ópticos" links={[["Servicios", "/#servicios"], ["Club Primera", "/club"], ["Sorteos", "/sorteos"], ["Comunidad", "/comunidad"]]} />
+        <FooterLinks title="primera Ópticos" links={[["Servicios", "/#servicios"], ["Equipo", "/#equipo"], ["Marcas", "/#marcas"], ["Club Primera", "/club"], ["Sorteos", "/sorteos"], ["Comunidad", "/comunidad"]]} />
         <FooterLinks title="Legal" links={[["Accesibilidad", "/accesibilidad"], ["Privacidad", "/privacidad"], ["Cookies", "/cookies"], ["Aviso legal", "/aviso-legal"]]} />
       </div>
       <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-3 border-t border-linea px-6 pt-4 pb-8 text-sm">
