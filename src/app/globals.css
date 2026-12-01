@@ -23,6 +23,7 @@
   --animate-flotar-b: flotar-b 14s ease-in-out infinite;
   --animate-flotar-c: flotar-c 14s ease-in-out infinite;
   --animate-marquesina: marquesina 55s linear infinite;
+  --animate-parpadeo: parpadeo 1s ease-in-out infinite;
 
   @keyframes flotar-a {
     0%,
@@ -49,6 +50,15 @@
     }
     50% {
       transform: translate3d(10px, 16px, 0);
+    }
+  }
+  @keyframes parpadeo {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.2;
     }
   }
   @keyframes marquesina {
@@ -87,9 +97,20 @@
     outline-offset: 2px;
     box-shadow: 0 0 0 5px var(--color-azul);
   }
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-celeste);
+    outline-offset: 2px;
+    box-shadow: none;
+  }
   em,
   i {
     font-style: normal; /* la marca no usa cursiva */
+  }
+  .po-pin {
+    background: none;
+    border: none;
   }
 }
 

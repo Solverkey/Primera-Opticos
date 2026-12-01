@@ -18,8 +18,7 @@ export type Centro = {
   tel: string;
   horario: string;
   servicios: string[];
-  /** Posición aproximada del pin en el mapa ilustrativo (porcentaje) */
-  mapa: { x: number; y: number };
+  coords: { lat: number; lng: number };
 };
 
 export const centros: Centro[] = [
@@ -32,7 +31,7 @@ export const centros: Centro[] = [
     tel: "+34941519264",
     horario: "[HORARIO L–V] · [HORARIO SÁB]",
     servicios: ["Óptica", "Lentillas", "Miopía", "Audiología"],
-    mapa: { x: 28, y: 34 },
+    coords: { lat: 42.45203, lng: -2.46864 },
   },
   {
     slug: "calahorra",
@@ -43,7 +42,7 @@ export const centros: Centro[] = [
     tel: "+34941136610",
     horario: "[HORARIO L–V] · [HORARIO SÁB]",
     servicios: ["Óptica", "Lentillas", "Miopía", "Audiología"],
-    mapa: { x: 78, y: 48 },
+    coords: { lat: 42.30284, lng: -1.96374 },
   },
   {
     slug: "arnedo",
@@ -54,7 +53,7 @@ export const centros: Centro[] = [
     tel: "+34941384990",
     horario: "[HORARIO L–V] · [HORARIO SÁB]",
     servicios: ["Óptica", "Lentillas", "Miopía", "Audiología"],
-    mapa: { x: 58, y: 74 },
+    coords: { lat: 42.22728, lng: -2.10031 },
   },
 ];
 

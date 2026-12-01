@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useId, type FormEvent } from "react";
 import { centros, servicios } from "@/lib/data";
-import { inputClass } from "@/components/ui/forms";
+import { selectClass } from "@/components/ui/forms";
 
 /** Reserva rápida del hero: lleva al flujo de cita con servicio y centro preseleccionados. */
 export function QuickBooking() {
@@ -28,7 +28,7 @@ export function QuickBooking() {
         <label htmlFor={sId} className="text-sm font-bold">
           ¿Qué necesitas?
         </label>
-        <select id={sId} name="servicio" className={inputClass}>
+        <select id={sId} name="servicio" className={selectClass}>
           {servicios.map((s) => (
             <option key={s.slug} value={s.slug}>
               {s.nombre}
@@ -40,7 +40,7 @@ export function QuickBooking() {
         <label htmlFor={cId} className="text-sm font-bold">
           Centro
         </label>
-        <select id={cId} name="centro" className={inputClass}>
+        <select id={cId} name="centro" className={selectClass}>
           {centros.map((c) => (
             <option key={c.slug} value={c.slug}>
               {c.nombre}

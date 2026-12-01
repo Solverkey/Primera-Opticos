@@ -5,28 +5,23 @@ import { ArrowIcon, ButtonLink, Eyebrow, EyeIcon, PhotoPlaceholder, Pill, Sectio
 import { BrandMarquee } from "@/components/home/BrandMarquee";
 import { QuickBooking } from "@/components/home/QuickBooking";
 
-/** Una sola vez, de grande a pequeño: 1+2+3+4+6+7 = 23 letras de la frase. */
-const FILAS: ({ letras: number; tamano: string; cifra: string } | { raya: "celeste" | "azul" })[] = [
-  { letras: 1, tamano: "text-[9rem] md:text-[13rem]", cifra: "0.1" },
-  { letras: 2, tamano: "text-[5.5rem] md:text-[7.5rem]", cifra: "0.2" },
-  { letras: 3, tamano: "text-[3.75rem] md:text-[5.25rem]", cifra: "0.3" },
+/** Cada línea es un trozo de la frase, de grande a pequeño, para que se lea. */
+const FILAS: ({ texto: string; tamano: string; cifra: string } | { raya: "celeste" | "azul" })[] = [
+  { texto: "MIRA", tamano: "text-[5rem] md:text-[8rem]", cifra: "0.1" },
+  { texto: "LA VIDA", tamano: "text-[2.75rem] md:text-[4.75rem]", cifra: "0.2" },
   { raya: "celeste" },
-  { letras: 4, tamano: "text-[2.75rem] md:text-[3.75rem]", cifra: "0.4" },
-  { letras: 6, tamano: "text-[1.85rem] md:text-[2.5rem]", cifra: "0.6" },
+  { texto: "EN PRIMERA", tamano: "text-[1.6rem] md:text-[2.35rem]", cifra: "0.4" },
   { raya: "azul" },
-  { letras: 7, tamano: "text-[1.5rem] md:text-[2rem]", cifra: "0.7" },
+  { texto: "FILA", tamano: "text-[1.15rem] md:text-[1.4rem]", cifra: "0.7" },
 ];
 
 /** Una fila de relleno, debajo de la frase, con el logo. */
-const RELLENO = { n: 8, alto: "1.15rem", cifra: "1" };
+const RELLENO = { n: 8, alto: "0.8rem", cifra: "1" };
 
 function EyeChart() {
-  const letras = "MIRALAVIDAENPRIMERAFILA".split("");
-  let cursor = 0;
-
   return (
-    <span aria-hidden="true" className="inline-grid grid-cols-[min(78vw,30rem)_auto] items-center gap-x-4 gap-y-1 font-bold text-azul md:gap-x-8 md:gap-y-2">
-      {FILAS.map((fila, indice) => {
+    <span aria-hidden="true" className="inline-grid grid-cols-[min(78vw,34rem)_auto] items-center gap-x-4 gap-y-1 font-bold text-azul md:gap-x-8 md:gap-y-2">
+      {FILAS.map((fila) => {
         if ("raya" in fila) {
           return (
             <span key={fila.raya} className="contents">
@@ -35,13 +30,15 @@ function EyeChart() {
             </span>
           );
         }
-        const trozo = letras.slice(cursor, cursor + fila.letras);
-        cursor += fila.letras;
         return (
-          <span key={indice} className="contents">
-            <span className={`flex items-center justify-center leading-none ${fila.tamano}`} style={{ gap: "0.28em" }}>
-              {trozo.map((letra, i) => (
-                <span key={i}>{letra}</span>
+          <span key={fila.texto} className="contents">
+            <span className={`flex items-center justify-center leading-none ${fila.tamano}`} style={{ gap: "0.55em" }}>
+              {fila.texto.split(" ").map((palabra) => (
+                <span key={palabra} className="inline-flex" style={{ gap: "0.18em" }}>
+                  {palabra.split("").map((letra, i) => (
+                    <span key={`${palabra}-${i}`}>{letra}</span>
+                  ))}
+                </span>
               ))}
             </span>
             <span className="text-lg font-bold text-gris tabular-nums">{fila.cifra}</span>
@@ -66,22 +63,22 @@ export default function Home() {
       {/* Hero */}
       <section className="bg-white">
         <div className="mx-auto flex max-w-5xl flex-col items-center gap-10 px-6 pt-14 pb-20">
-          <h1 className="relative w-fit">
+          <h1 className="w-fit">
             <span className="sr-only">Mira la vida en primera fila.</span>
             <EyeChart />
+          </h1>
+          <p className="max-w-lg text-center text-xl text-gris">
+            Revisiones completas, gafas y lentillas a tu medida y un equipo cercano en tres centros de La Rioja.
+          </p>
+          <div className="relative w-full">
             <Image
               src="/brand/cuno-1996-301.svg"
               alt="Desde 1996, primera Ópticos"
               width={132}
               height={132}
               priority
-              className="absolute top-4 left-0 h-20 w-20 -translate-x-[85%] bg-white md:top-6 md:h-32 md:w-32 md:-translate-x-[108%]"
+              className="absolute -top-10 right-2 z-10 h-20 w-20 rounded-full bg-white md:-top-14 md:right-6 md:h-24 md:w-24"
             />
-          </h1>
-          <p className="max-w-lg text-center text-xl text-gris">
-            Revisiones completas, gafas y lentillas a tu medida y un equipo cercano en tres centros de La Rioja.
-          </p>
-          <div className="w-full">
             <QuickBooking />
           </div>
         </div>

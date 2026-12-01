@@ -5,6 +5,7 @@ import { useId, useMemo, useState } from "react";
 import { centros } from "@/lib/data";
 import { ButtonLink } from "@/components/ui";
 import { inputClass } from "@/components/ui/forms";
+import { CentrosMap } from "@/components/centros/CentrosMap";
 
 const FILTROS = ["Todos", "Óptica", "Lentillas", "Audiología"] as const;
 
@@ -62,13 +63,13 @@ export function CentrosExplorer() {
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_minmax(0,1fr)]">
         {/* Lista (en móvil se alterna con el mapa) */}
-        <ul className={`${vista === "lista" ? "flex" : "hidden"} flex-col gap-3 lg:flex`}>
+        <ul className={`${vista === "lista" ? "flex" : "hidden"} flex-col gap-4 lg:flex`}>
           {visibles.length === 0 && <li className="text-gris">No hay centros con ese filtro.</li>}
           {visibles.map((c) => {
             const on = c.slug === sel;
             return (
-              <li key={c.slug}>
-                <button type="button" aria-pressed={on} onClick={() => setSel(c.slug)} className={`flex w-full cursor-pointer items-center gap-4 rounded-2xl border-2 p-5 text-left text-azul ${on ? "border-azul bg-hielo" : "border-linea bg-white"}`}>
+              <li key={c.slug} className="flex flex-1">
+                <button type="button" aria-pressed={on} onClick={() => setSel(c.slug)} className={`flex h-full w-full cursor-pointer items-center gap-4 rounded-2xl border-2 p-5 text-left text-azul ${on ? "border-azul bg-hielo" : "border-linea bg-white"}`}>
                   <span aria-hidden="true" className="flex h-12 w-12 flex-none items-center justify-center rounded-full bg-celeste">
                     <span className="h-3.5 w-3.5 rounded-full bg-azul" />
                   </span>
@@ -83,33 +84,15 @@ export function CentrosExplorer() {
           })}
         </ul>
 
-        {/* Mapa ilustrativo: sustituir por Google Maps / Leaflet con coordenadas reales */}
-        <div role="region" aria-label="Mapa de centros en La Rioja" className={`${vista === "mapa" ? "block" : "hidden"} relative min-h-140 overflow-hidden rounded-[1.75rem] border border-linea bg-hielo lg:block`}>
-          <span className="absolute top-4 left-5 text-sm text-gris">[MAPA INTERACTIVO]</span>
-          {visibles.map((c) => {
-            const on = c.slug === sel;
-            return (
-              <button
-                key={c.slug}
-                type="button"
-                onClick={() => setSel(c.slug)}
-                aria-label={`Ver centro de ${c.nombreCorto}`}
-                aria-pressed={on}
-                className="absolute flex -translate-x-1/2 -translate-y-full cursor-pointer flex-col items-center gap-1 bg-transparent"
-                style={{ left: `${c.mapa.x}%`, top: `${c.mapa.y}%` }}
-              >
-                <span className={`rounded-full border-2 border-azul px-3.5 py-1.5 font-bold whitespace-nowrap ${on ? "bg-azul text-white" : "bg-white text-azul"}`}>{c.nombreCorto}</span>
-                <span aria-hidden="true" className="h-5.5 w-5.5 rounded-full border-[5px] border-celeste bg-azul" />
-              </button>
-            );
-          })}
+        <div role="region" aria-label="Mapa de centros en La Rioja" className={`${vista === "mapa" ? "block" : "hidden"} relative min-h-140 overflow-hidden rounded-[1.75rem] border border-linea lg:block`}>
+          <CentrosMap centros={visibles} sel={sel} onSelect={setSel} />
         </div>
 
         {/* Ficha */}
         <aside aria-label="Ficha del centro" aria-live="polite" className="flex flex-col gap-4.5 rounded-[1.75rem] bg-azul p-8 text-white">
           <Image src="/img/fachada.jpg" alt="" width={1672} height={941} sizes="(min-width: 1024px) 380px, 100vw" className="aspect-video w-full rounded-2xl object-cover" />
           <span className="text-sm font-bold tracking-[0.12em]">TU CENTRO</span>
-          <h2 className="text-[2.125rem] leading-tight font-bold">{cur.nombre}</h2>
+          <h2 className="text-[2.125rem] leading-tight font-bold">{cur.nombreCorto}</h2>
           <dl className="flex flex-col gap-3.5">
             <Dato label="Dirección">{cur.direccion}</Dato>
             <Dato label="Horario">{cur.horario}</Dato>

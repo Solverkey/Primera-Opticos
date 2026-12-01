@@ -8,17 +8,19 @@ import { TextSizeControls } from "./TextSizeControls";
 export function TopBar() {
   const principal = contacto.telefonoPrincipal;
   return (
-    <div className="bg-azul text-white">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-2 text-[0.9375rem]">
-        <span className="font-bold tracking-[0.12em]">ÓPTICA · AUDIOLOGÍA · DESDE 1996</span>
-        <div className="flex flex-wrap items-center gap-4">
-          <TextSizeControls />
-          <a href={`tel:${principal.tel}`} className="text-white hover:text-white">
-            Llámanos al <strong>{principal.telefono}</strong>
-          </a>
+    <>
+      <div className="bg-azul text-white">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-2 text-[0.9375rem]">
+          <span className="font-bold tracking-[0.12em]">ÓPTICA · AUDIOLOGÍA · DESDE 1996</span>
+          <div className="flex flex-wrap items-center gap-4">
+            <TextSizeControls />
+            <a href={`tel:${principal.tel}`} className="text-white hover:text-white">
+              Llámanos al <strong>{principal.telefono}</strong>
+            </a>
+          </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }
 

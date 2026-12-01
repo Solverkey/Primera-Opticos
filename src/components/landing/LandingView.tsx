@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Landing } from "@/lib/data";
 import { PhotoPlaceholder, Pill } from "@/components/ui";
-import { CentroSelect, Check, DemoForm, Field, inputClass } from "@/components/ui/forms";
+import { CentroSelect, Check, DemoForm, Field, selectClass } from "@/components/ui/forms";
 
 /**
  * Guía §6: una pieza, una promoción, una acción. Círculo 306/301 = ventaja económica
@@ -58,7 +58,7 @@ export function LandingView({ landing: l }: { landing: Landing }) {
                   <label htmlFor="turno" className="text-[0.9375rem] font-bold">
                     Turno
                   </label>
-                  <select id="turno" name="turno" className={inputClass}>
+                  <select id="turno" name="turno" className={selectClass}>
                     <option>[DÍA] · mañana</option>
                     <option>[DÍA] · tarde</option>
                   </select>

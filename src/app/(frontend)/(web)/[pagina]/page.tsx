@@ -21,7 +21,18 @@ const paginas: Record<string, { titulo: string; cuerpo: React.ReactNode }> = {
     ),
   },
   privacidad: { titulo: "Política de privacidad", cuerpo: <p>[TEXTO LEGAL PENDIENTE]</p> },
-  cookies: { titulo: "Política de cookies", cuerpo: <p>[TEXTO LEGAL PENDIENTE]</p> },
+  cookies: {
+    titulo: "Política de cookies",
+    cuerpo: (
+      <>
+        <p>Esta web guarda en tu navegador una preferencia para recordar si aceptas o rechazas las cookies, y otra si cambias el tamaño del texto con A− / A+.</p>
+        <p>No usamos cookies de publicidad ni de medición. El mapa de Centros carga los planos de OpenStreetMap al visitar esa página.</p>
+        <p>
+          Puedes borrarlas desde la configuración de tu navegador. Si tienes alguna duda, escríbenos a <a href={`mailto:${contacto.email}`}>{contacto.email}</a>.
+        </p>
+      </>
+    ),
+  },
   "aviso-legal": { titulo: "Aviso legal", cuerpo: <p>[TEXTO LEGAL PENDIENTE]</p> },
   "bases-sorteo": { titulo: "Bases legales del sorteo", cuerpo: <p>[BASES COMPLETAS PENDIENTES]</p> },
 };
