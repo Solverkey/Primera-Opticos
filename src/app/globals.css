@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+/*
+ * Guía rápida de marca primera Ópticos (sept. 2026)
+ * - 301 estructura y texto; 306 acento; blanco domina.
+ * - Nunca texto blanco sobre 306. Texto en 306 solo grande.
+ * - Texto secundario #6B6B6B; #8C8C8C solo para líneas.
+ * - Oro solo en la Tarjeta Oro del Club.
+ * - FF DIN Pro / D-DIN, Regular y Bold, sin cursiva. Cuerpo mínimo 16 px.
+ */
+@theme {
+  --color-azul: #004b87; /* Pantone 301 C */
+  --color-azul-hover: #00335c;
+  --color-celeste: #00b9e4; /* Pantone 306 C (acento) */
+  --color-hielo: #e6f6fb; /* tinta muy clara de 306 para fondos */
+  --color-gris: #6b6b6b; /* texto secundario */
+  --color-linea: #8c8c8c; /* solo líneas */
+  --color-oro: #c9a54e; /* solo Tarjeta Oro */
+
+  --font-sans: var(--font-din), "DIN Pro", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    /* El control A−/A+ cambia esta variable; todo está en rem. */
+    font-size: var(--text-scale, 100%);
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    @apply bg-white text-azul font-sans antialiased;
+    font-style: normal;
+  }
+  a {
+    @apply text-azul;
+  }
+  a:hover {
+    @apply text-azul-hover;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-celeste);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--color-azul);
+  }
+  em,
+  i {
+    font-style: normal; /* la marca no usa cursiva */
+  }
+}
+
+@utility sr-only-focusable {
+  position: absolute;
+  left: -9999px;
+  &:focus {
+    left: 1rem;
+    top: 1rem;
+    z-index: 50;
+    background: white;
+    padding: 0.75rem 1rem;
+  }
+}
