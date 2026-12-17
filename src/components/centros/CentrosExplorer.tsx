@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useId, useMemo, useState } from "react";
 import { centros } from "@/lib/data";
-import { ButtonLink } from "@/components/ui";
+import { BrandIcon, ButtonLink, type Icono } from "@/components/ui";
 import { inputClass } from "@/components/ui/forms";
 import { CentrosMap } from "@/components/centros/CentrosMap";
 
@@ -68,12 +69,12 @@ export function CentrosExplorer() {
           {visibles.map((c) => {
             const on = c.slug === sel;
             return (
-              <li key={c.slug} className="flex flex-1">
+              <li key={c.slug} className="flex min-h-0 flex-1">
                 <button type="button" aria-pressed={on} onClick={() => setSel(c.slug)} className={`flex h-full w-full cursor-pointer items-center gap-4 rounded-2xl border-2 p-5 text-left text-azul ${on ? "border-azul bg-hielo" : "border-linea bg-white"}`}>
                   <span aria-hidden="true" className="flex h-12 w-12 flex-none items-center justify-center rounded-full bg-celeste">
                     <span className="h-3.5 w-3.5 rounded-full bg-azul" />
                   </span>
-                  <span className="flex flex-col">
+                  <span className="flex min-w-0 flex-1 flex-col">
                     <span className="text-xl font-bold">{c.nombre}</span>
                     <span className="text-gris">{c.direccion}</span>
                     <span className="font-bold">{c.telefono}</span>
@@ -89,15 +90,29 @@ export function CentrosExplorer() {
         </div>
 
         {/* Ficha */}
-        <aside aria-label="Ficha del centro" aria-live="polite" className="flex flex-col gap-4.5 rounded-[1.75rem] bg-azul p-8 text-white">
-          <Image src="/img/fachada.jpg" alt="" width={1672} height={941} sizes="(min-width: 1024px) 380px, 100vw" className="aspect-video w-full rounded-2xl object-cover" />
+        <aside aria-label="Ficha del centro" aria-live="polite" className="flex flex-col overflow-hidden rounded-[1.75rem] bg-azul text-white">
+          {cur.foto && (
+            <Image
+              src={cur.foto}
+              alt={`Tienda de primera Ópticos en ${cur.localidad}`}
+              width={1672}
+              height={941}
+              sizes="(min-width: 1024px) 380px, 100vw"
+              className="aspect-[16/9] w-full object-cover"
+            />
+          )}
+          <div className="flex flex-1 flex-col gap-4.5 p-8">
           <span className="text-sm font-bold tracking-[0.12em]">TU CENTRO</span>
-          <h2 className="text-[2.125rem] leading-tight font-bold">{cur.nombreCorto}</h2>
+          <h2 className="text-[2.125rem] leading-tight font-bold">
+            <Link href={`/centros/${cur.slug}`} className="text-white no-underline hover:text-white">
+              {cur.nombreCorto}
+            </Link>
+          </h2>
           <dl className="flex flex-col gap-3.5">
-            <Dato label="Dirección">{cur.direccion}</Dato>
-            <Dato label="Horario">{cur.horario}</Dato>
+            <Dato label="Dirección" icono="direccion"><span className="block h-12">{cur.direccion}</span></Dato>
+            <Dato label="Horario" icono="horario">{cur.horario}</Dato>
             <Dato label="Servicios">{cur.servicios.join(" · ")}</Dato>
-            <Dato label="Teléfono">
+            <Dato label="Teléfono" icono="telefono">
               <a href={`tel:${cur.tel}`} className="text-[1.375rem] text-white hover:text-white">
                 {cur.telefono}
               </a>
@@ -111,17 +126,21 @@ export function CentrosExplorer() {
               Ven a vernos
             </ButtonLink>
           </div>
+          </div>
         </aside>
       </div>
     </>
   );
 }
 
-function Dato({ label, children }: { label: string; children: React.ReactNode }) {
+function Dato({ label, icono, children }: { label: string; icono?: Icono; children: React.ReactNode }) {
   return (
-    <div>
-      <dt className="text-sm">{label}</dt>
-      <dd className="font-bold">{children}</dd>
+    <div className="flex items-start gap-3">
+      {icono && <BrandIcon name={icono} size={22} light />}
+      <div className="min-w-0">
+        <dt className="text-sm">{label}</dt>
+        <dd className="font-bold">{children}</dd>
+      </div>
     </div>
   );
 }

@@ -4,6 +4,28 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const KEY = "po-cookies";
+const GA4 = process.env.NEXT_PUBLIC_GA4_ID ?? "";
+const PIXEL = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "";
+
+function cargarMedicion() {
+  if (/^G-[A-Z0-9]+$/.test(GA4) && !document.getElementById("ga4")) {
+    const carga = document.createElement("script");
+    carga.id = "ga4";
+    carga.async = true;
+    carga.src = `https://www.googletagmanager.com/gtag/js?id=${GA4}`;
+    document.head.appendChild(carga);
+    const inicio = document.createElement("script");
+    inicio.id = "ga4-config";
+    inicio.text = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA4}');`;
+    document.head.appendChild(inicio);
+  }
+  if (/^\d{8,20}$/.test(PIXEL) && !document.getElementById("meta-pixel")) {
+    const pixel = document.createElement("script");
+    pixel.id = "meta-pixel";
+    pixel.text = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${PIXEL}');fbq('track','PageView');`;
+    document.head.appendChild(pixel);
+  }
+}
 
 /** Aviso de cookies. Aceptar y rechazar pesan lo mismo. */
 export function CookieBanner() {
@@ -11,7 +33,9 @@ export function CookieBanner() {
 
   useEffect(() => {
     try {
-      if (!localStorage.getItem(KEY)) setVisible(true);
+      const guardada = localStorage.getItem(KEY);
+      if (guardada === "aceptadas") cargarMedicion();
+      else if (guardada !== "rechazadas") setVisible(true);
     } catch {
       setVisible(true);
     }
@@ -30,6 +54,7 @@ export function CookieBanner() {
     try {
       localStorage.setItem(KEY, valor);
     } catch {}
+    if (valor === "aceptadas") cargarMedicion();
     setVisible(false);
   }
 
@@ -48,7 +73,7 @@ export function CookieBanner() {
             Cookies
           </p>
           <p id="cookies-texto" className="text-gris">
-            Usamos una cookie técnica para recordar esta elección y el tamaño del texto. No usamos cookies de publicidad.{" "}
+            Guardamos una cookie técnica para recordar esta elección y el tamaño del texto. Si aceptas, medimos las visitas con Google Analytics y con el píxel de Meta.{" "}
             <Link href="/cookies" className="font-bold">
               Política de cookies
             </Link>

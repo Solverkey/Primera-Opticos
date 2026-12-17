@@ -21,15 +21,12 @@ export default function ComunidadPage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-6 pb-16">
-        <Link href="#" className="grid overflow-hidden rounded-[2rem] border border-linea text-azul no-underline md:grid-cols-2">
-          <PhotoPlaceholder label="Foto · jornada en tienda" className="min-h-90 border-0" />
+        <Link href="#publicaciones" className="grid overflow-hidden rounded-[2rem] border border-linea text-azul no-underline md:grid-cols-2">
+          <PhotoPlaceholder label="Foto de un consejo de salud visual" className="min-h-90 border-0" />
           <div className="flex flex-col justify-center gap-4 bg-azul p-11 text-white">
-            <Eyebrow light>Destacado</Eyebrow>
-            <strong className="text-[2.5rem] leading-tight">[NOMBRE DE LA JORNADA]</strong>
-            <span className="text-lg">
-              <strong>[DÍA] de [MES]</strong> · [CENTRO] · [HORARIO]
-            </span>
-            <span className="inline-flex min-h-12 items-center self-start rounded-full bg-white px-6 font-bold text-azul">Más información</span>
+            <Eyebrow light>Consejo</Eyebrow>
+            <strong className="text-[2.5rem] leading-tight">¿Cada cuánto debo revisarme la vista?</strong>
+            <span className="text-lg">Un recordatorio para no dejar pasar la revisión.</span>
           </div>
         </Link>
       </section>

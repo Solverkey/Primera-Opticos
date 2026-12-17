@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
@@ -50,16 +51,37 @@ export function Pill({ children, className = "" }: { children: ReactNode; classN
   );
 }
 
-/** El "ojo" del símbolo po: círculo 306 con pupila 301. Decorativo. */
-export function EyeIcon({ size = 52 }: { size?: number }) {
+/** Iconos del manual: trazo 301 sobre claro, blanco sobre 301. */
+const ICONOS = {
+  vision: "/brand/iconos/vision.png",
+  audicion: "/brand/iconos/audicion.png",
+  sol: "/brand/iconos/sol.png",
+  lentillas: "/brand/iconos/lentillas.png",
+  terapia: "/brand/iconos/terapia.png",
+  horario: "/brand/iconos/horario.png",
+  cita: "/brand/iconos/cita.png",
+  club: "/brand/iconos/club.png",
+  direccion: "/brand/iconos/direccion.png",
+  telefono: "/brand/iconos/telefono.png",
+  email: "/brand/iconos/email.png",
+  whatsapp: "/brand/iconos/whatsapp.png",
+  instagram: "/brand/iconos/instagram.png",
+  facebook: "/brand/iconos/facebook.png",
+  web: "/brand/iconos/web.png",
+} as const;
+
+export type Icono = keyof typeof ICONOS;
+
+export function BrandIcon({ name, size = 40, light = false }: { name: Icono; size?: number; light?: boolean }) {
   return (
-    <span
-      aria-hidden="true"
-      className="flex flex-none items-center justify-center rounded-full bg-celeste"
-      style={{ width: size, height: size }}
-    >
-      <span className="rounded-full bg-azul" style={{ width: size * 0.3, height: size * 0.3 }} />
-    </span>
+    <Image
+      src={ICONOS[name]}
+      alt=""
+      width={size}
+      height={size}
+      aria-hidden
+      className={light ? "brightness-0 invert" : undefined}
+    />
   );
 }
 
@@ -83,7 +105,7 @@ export function PhotoPlaceholder({ label, className = "" }: { label: string; cla
       aria-label={label}
       className={`flex items-center justify-center border border-linea bg-hielo text-sm text-gris ${className}`}
     >
-      [{label}]
+      Foto
     </div>
   );
 }

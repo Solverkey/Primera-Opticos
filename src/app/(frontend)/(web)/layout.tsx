@@ -1,4 +1,5 @@
 import { Footer, Header, TopBar } from "@/components/layout/SiteChrome";
+import { FichasLocales } from "@/components/seo/FichasLocales";
 
 export default function WebLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -12,6 +13,7 @@ export default function WebLayout({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <Footer />
+      <FichasLocales />
     </>
   );
 }

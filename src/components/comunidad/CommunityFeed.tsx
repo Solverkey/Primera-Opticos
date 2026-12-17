@@ -32,9 +32,10 @@ export function CommunityFeed() {
       <p aria-live="polite" className="sr-only">
         {list.length} publicaciones
       </p>
+      {list.length === 0 && <p className="text-gris">Todavía no hay publicaciones en esta categoría.</p>}
       <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((p) => (
-          <Link key={p.titulo} href="#" className="flex flex-col gap-3 text-azul no-underline">
+          <Link key={p.titulo} href={p.href} className="flex flex-col gap-3 text-azul no-underline">
             <PhotoPlaceholder label={p.imagenAlt} className="aspect-[16/10] rounded-3xl" />
             <Pill className="text-sm">{p.categoria}</Pill>
             <strong className="text-[1.375rem] leading-snug">{p.titulo}</strong>

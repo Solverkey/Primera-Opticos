@@ -5,8 +5,8 @@ import "../globals.css";
 
 const din = localFont({
   src: [
-    { path: "../fonts/ddinpro-400.woff2", weight: "400", style: "normal" },
-    { path: "../fonts/ddinpro-700.woff2", weight: "700", style: "normal" },
+    { path: "../fonts/D-DIN.ttf", weight: "400", style: "normal" },
+    { path: "../fonts/D-DIN-Bold.ttf", weight: "700", style: "normal" },
   ],
   variable: "--font-din",
   display: "swap",
@@ -16,11 +16,19 @@ const din = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://primeraopticoslarioja.es"),
   title: {
-    default: "primera Ópticos · Óptica y audiología en La Rioja",
+    default: "Óptica y audiología en Logroño, Calahorra y Arnedo · primera Ópticos",
     template: "%s · primera Ópticos",
   },
   description:
-    "Ópticos-optometristas y audiología en Logroño (C.C. Parque Rioja), Calahorra y Arnedo desde 1996. Pide cita online.",
+    "Primeros en salud visual y auditiva. Óptica, lentillas y audiología en Logroño (C.C. Parque Rioja), Calahorra y Arnedo desde 1996.",
+  openGraph: {
+    type: "website",
+    locale: "es_ES",
+    siteName: "primera Ópticos",
+  },
+  verification: process.env.GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+    : undefined,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -6,13 +6,13 @@
  * - Nunca texto blanco sobre 306. Texto en 306 solo grande.
  * - Texto secundario #6B6B6B; #8C8C8C solo para líneas.
  * - Oro solo en la Tarjeta Oro del Club.
- * - FF DIN Pro / D-DIN, Regular y Bold, sin cursiva. Cuerpo mínimo 16 px.
+ * - D-DIN Regular y Bold (el manual autoriza esta pareja si no se incrusta FF DIN Pro). Sin cursiva.
  */
 @theme {
   --color-azul: #004b87; /* Pantone 301 C */
   --color-azul-hover: #00335c;
   --color-celeste: #00b9e4; /* Pantone 306 C (acento) */
-  --color-hielo: #e6f6fb; /* tinta muy clara de 306 para fondos */
+  --color-hielo: #edeff2; /* gris claro del manual, fondos de sección */
   --color-gris: #6b6b6b; /* texto secundario */
   --color-linea: #8c8c8c; /* solo líneas */
   --color-oro: #c9a54e; /* solo Tarjeta Oro */

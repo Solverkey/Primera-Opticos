@@ -175,8 +175,8 @@ export function BookingFlow({ initialServicio, initialCentro }: { initialServici
                   <path d="M20 6L9 17l-5-5" />
                 </svg>
               </span>
-              <StepTitle ref={headingRef}>Cita confirmada</StepTitle>
-              <p className="max-w-md text-gris">Te hemos enviado la confirmación por email y SMS. Te recordaremos la cita 24 horas antes.</p>
+              <StepTitle ref={headingRef}>Así se confirma la cita</StepTitle>
+              <p className="max-w-md text-gris">En este borrador la cita no se guarda ni se envía al centro. Cuando esté conectada, aquí aparecerá la confirmación.</p>
               <button type="button" onClick={() => { setDia(null); setHora(null); go(1); }} className="min-h-12 cursor-pointer rounded-full border border-linea bg-white px-5 font-bold">
                 Pide cita
               </button>

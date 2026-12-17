@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { club } from "@/lib/data";
-import { ButtonLink, Eyebrow, EyeIcon } from "@/components/ui";
+import { BrandIcon, ButtonLink, Eyebrow } from "@/components/ui";
 import { CentroSelect, Check, DemoForm, Field } from "@/components/ui/forms";
 
 export const metadata: Metadata = {
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const pasos = [
   ["Hazte socio", "En tienda o con el formulario de esta página."],
   ["Identifícate en cada visita", "Con tu tarjeta o tu teléfono."],
-  ["Disfruta de tus ventajas", "[CÓMO SE CONSIGUE LA TARJETA ORO]"],
+  ["Disfruta de tus ventajas", "La Tarjeta Oro se explica en el centro. Las condiciones aún no están cerradas."],
 ];
 
 export default function ClubPage() {
@@ -54,12 +54,27 @@ export default function ClubPage() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {club.ventajas.map((v) => (
             <div key={v.titulo} className="flex flex-col gap-3.5 rounded-3xl bg-hielo p-7">
-              <EyeIcon />
+              <BrandIcon name={v.icono} />
               <strong className="text-[1.375rem] leading-tight">{v.titulo}</strong>
               <span className="text-gris">{v.texto}</span>
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="mx-auto flex max-w-7xl flex-col gap-8 px-6 pb-4">
+        <div className="flex flex-col gap-2">
+          <Eyebrow>Garantías</Eyebrow>
+          <h2 className="text-[2rem] leading-tight font-bold sm:text-4xl">Lo que cubre el Club</h2>
+        </div>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {club.garantias.map((g) => (
+            <li key={g.titulo} className="flex flex-col gap-2 rounded-3xl border border-linea p-6">
+              <strong className="text-xl leading-tight">{g.titulo}</strong>
+              <span className="text-gris">{g.texto}</span>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="bg-hielo">
@@ -85,8 +100,8 @@ export default function ClubPage() {
               className="flex flex-col gap-4"
               success={
                 <>
-                  <h2 className="text-[1.75rem] font-bold">Ya eres del Club</h2>
-                  <p className="text-gris">Te hemos enviado un email con tu número de socio.</p>
+                  <h2 className="text-[1.75rem] font-bold">Así quedará el alta</h2>
+                  <p className="text-gris">En este borrador el formulario no envía el alta ni el email.</p>
                 </>
               }
             >

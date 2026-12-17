@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { centros, contacto } from "@/lib/data";
-import { ButtonLink } from "@/components/ui";
+import { BrandIcon, ButtonLink } from "@/components/ui";
 import { MainNav } from "./MainNav";
 import { TextSizeControls } from "./TextSizeControls";
 
@@ -14,7 +14,8 @@ export function TopBar() {
           <span className="font-bold tracking-[0.12em]">ÓPTICA · AUDIOLOGÍA · DESDE 1996</span>
           <div className="flex flex-wrap items-center gap-4">
             <TextSizeControls />
-            <a href={`tel:${principal.tel}`} className="text-white hover:text-white">
+            <a href={`tel:${principal.tel}`} className="inline-flex items-center gap-2 text-white hover:text-white">
+              <BrandIcon name="telefono" size={18} light />
               Llámanos al <strong>{principal.telefono}</strong>
             </a>
           </div>
@@ -34,10 +35,7 @@ export function Header() {
         </Link>
         <MainNav />
         <ButtonLink href="/pide-cita" className="text-[1.0625rem]">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-celeste)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <rect x="3" y="4" width="18" height="18" rx="3" />
-            <path d="M16 2v4M8 2v4M3 10h18" />
-          </svg>
+          <BrandIcon name="cita" size={20} light />
           Pide cita
         </ButtonLink>
       </div>
@@ -57,7 +55,9 @@ export function Footer() {
           <strong>Centros</strong>
           {centros.map((c) => (
             <span key={c.slug}>
-              {c.nombre}
+              <Link href={`/centros/${c.slug}`} className="text-white hover:text-white">
+                {c.nombre}
+              </Link>
               <br />
               <a href={`tel:${c.tel}`} className="font-bold text-white hover:text-white">
                 {c.telefono}
@@ -65,14 +65,23 @@ export function Footer() {
             </span>
           ))}
         </div>
-        <FooterLinks title="primera Ópticos" links={[["Servicios", "/#servicios"], ["Equipo", "/#equipo"], ["Marcas", "/#marcas"], ["Club Primera", "/club"], ["Sorteos", "/sorteos"], ["Comunidad", "/comunidad"]]} />
+        <FooterLinks title="primera Ópticos" links={[["Servicios", "/servicios"], ["Equipo", "/#equipo"], ["Marcas", "/marcas"], ["Club Primera", "/club"], ["Sorteos", "/sorteos"], ["Comunidad", "/comunidad"]]} />
         <FooterLinks title="Legal" links={[["Accesibilidad", "/accesibilidad"], ["Privacidad", "/privacidad"], ["Cookies", "/cookies"], ["Aviso legal", "/aviso-legal"]]} />
       </div>
       <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-3 border-t border-linea px-6 pt-4 pb-8 text-sm">
         <span>© 2026 primera Ópticos · Óptica · Audiología</span>
-        <a href={`mailto:${contacto.email}`} className="text-white hover:text-white">
+        <span className="flex flex-wrap items-center gap-4">
+          {contacto.redes.map((red) => (
+            <a key={red.nombre} href={red.href} className="inline-flex items-center gap-2 text-white hover:text-white" target="_blank" rel="noopener">
+              <BrandIcon name={red.icono} size={18} light />
+              {red.nombre}
+            </a>
+          ))}
+          <a href={`mailto:${contacto.email}`} className="inline-flex items-center gap-2 text-white hover:text-white">
+          <BrandIcon name="email" size={18} light />
           Escríbenos
-        </a>
+          </a>
+        </span>
       </div>
     </footer>
   );

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { contacto } from "@/lib/data";
+import { centros, contacto } from "@/lib/data";
 
 /** Páginas de texto (legales y accesibilidad). Contenido pendiente del cliente. */
 const paginas: Record<string, { titulo: string; cuerpo: React.ReactNode }> = {
@@ -16,25 +16,48 @@ const paginas: Record<string, { titulo: string; cuerpo: React.ReactNode }> = {
           Si encuentras alguna barrera, escríbenos a <a href={`mailto:${contacto.email}`}>{contacto.email}</a> o llámanos al{" "}
           <a href={`tel:${contacto.telefonoPrincipal.tel}`}>{contacto.telefonoPrincipal.telefono}</a>.
         </p>
-        <p>[FECHA DE LA ÚLTIMA REVISIÓN]</p>
+        <p>La fecha de la última revisión se pondrá antes de publicar.</p>
       </>
     ),
   },
-  privacidad: { titulo: "Política de privacidad", cuerpo: <p>[TEXTO LEGAL PENDIENTE]</p> },
+  privacidad: {
+    titulo: "Política de privacidad",
+    cuerpo: <p>Este texto se cierra con el asesoramiento legal antes de publicar la web. Mientras, los formularios solo sirven para enseñar el borrador y no envían datos.</p>,
+  },
   cookies: {
     titulo: "Política de cookies",
     cuerpo: (
       <>
         <p>Esta web guarda en tu navegador una preferencia para recordar si aceptas o rechazas las cookies, y otra si cambias el tamaño del texto con A− / A+.</p>
-        <p>No usamos cookies de publicidad ni de medición. El mapa de Centros carga los planos de OpenStreetMap al visitar esa página.</p>
+        <p>
+          Si aceptas, medimos las visitas con Google Analytics y con el píxel de Meta. Si rechazas, esas mediciones no se cargan. El mapa de Centros carga los planos de OpenStreetMap al visitar esa página.
+        </p>
         <p>
           Puedes borrarlas desde la configuración de tu navegador. Si tienes alguna duda, escríbenos a <a href={`mailto:${contacto.email}`}>{contacto.email}</a>.
         </p>
       </>
     ),
   },
-  "aviso-legal": { titulo: "Aviso legal", cuerpo: <p>[TEXTO LEGAL PENDIENTE]</p> },
-  "bases-sorteo": { titulo: "Bases legales del sorteo", cuerpo: <p>[BASES COMPLETAS PENDIENTES]</p> },
+  "aviso-legal": {
+    titulo: "Aviso legal",
+    cuerpo: (
+      <>
+        <p>primera Ópticos es el nombre comercial de ALSERSAN S.L., NIF B99420150. Correo: {contacto.email}.</p>
+        <ul>
+          {centros.map((centro) => (
+            <li key={centro.slug}>
+              {centro.localidad}. {centro.direccion}. Teléfono {centro.telefono}.
+            </li>
+          ))}
+        </ul>
+        <p>El resto de este aviso se cierra con el asesoramiento legal antes de publicar la web.</p>
+      </>
+    ),
+  },
+  "bases-sorteo": {
+    titulo: "Bases legales del sorteo",
+    cuerpo: <p>Las bases se redactan cuando estén cerrados el premio, las fechas y la mecánica. Hasta entonces el formulario del sorteo no envía la participación.</p>,
+  },
 };
 
 export function generateStaticParams() {

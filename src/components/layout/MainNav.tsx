@@ -2,12 +2,82 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { nav } from "@/lib/data";
 
 export function MainNav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const caja = document.getElementById("lona-marca");
+    const a = document.getElementById("lona-marca-a");
+    const b = document.getElementById("lona-marca-b");
+    if (!caja || !(a instanceof HTMLVideoElement) || !(b instanceof HTMLVideoElement) || !caja.dataset.fuentes) return;
+    const fuentes = JSON.parse(caja.dataset.fuentes) as string[];
+    const nombres = JSON.parse(caja.dataset.nombres || "[]") as string[];
+    if (fuentes.length < 2) return;
+
+    let activo = a;
+    let espera = b;
+    let enPantalla = 0;
+    let fallos = 0;
+    let vivo = true;
+    const cargada = new WeakMap<HTMLVideoElement, string>();
+
+    function precargar(video: HTMLVideoElement, indice: number) {
+      const src = fuentes[indice % fuentes.length];
+      if (cargada.get(video) === src) return;
+      cargada.set(video, src);
+      video.src = src;
+      video.load();
+    }
+
+    function mostrar() {
+      if (!vivo) return;
+      const siguiente = (enPantalla + 1) % fuentes.length;
+      espera.style.zIndex = "1";
+      activo.style.zIndex = "0";
+      espera.play().catch(() => {});
+      enPantalla = siguiente;
+      activo.setAttribute("aria-hidden", "true");
+      espera.setAttribute("aria-label", nombres[enPantalla] ?? "");
+      espera.removeAttribute("aria-hidden");
+      const visto = activo;
+      activo = espera;
+      espera = visto;
+      visto.pause();
+      precargar(visto, enPantalla + 1);
+    }
+
+    function alTerminar(evento: Event) {
+      if (!vivo || evento.target !== activo) return;
+      fallos = 0;
+      mostrar();
+    }
+
+    function alFallar(evento: Event) {
+      if (!vivo || evento.target !== activo) return;
+      fallos += 1;
+      if (fallos >= fuentes.length) return;
+      mostrar();
+    }
+
+    cargada.set(a, a.currentSrc || fuentes[0]);
+    cargada.set(b, b.currentSrc || fuentes[1 % fuentes.length]);
+    a.addEventListener("ended", alTerminar);
+    b.addEventListener("ended", alTerminar);
+    a.addEventListener("error", alFallar);
+    b.addEventListener("error", alFallar);
+    activo.play().catch(() => {});
+    return () => {
+      vivo = false;
+      a.removeEventListener("ended", alTerminar);
+      b.removeEventListener("ended", alTerminar);
+      a.removeEventListener("error", alFallar);
+      b.removeEventListener("error", alFallar);
+    };
+  }, [pathname]);
 
   return (
     <nav aria-label="Principal" className="order-last w-full md:order-none md:w-auto">

@@ -22,7 +22,7 @@ export function QuickBooking() {
     <form
       aria-label="Reserva rápida"
       onSubmit={onSubmit}
-      className="grid items-end gap-3 rounded-3xl border-2 border-azul bg-white p-4.5 sm:grid-cols-[1fr_1fr_auto]"
+      className="grid items-end gap-3 rounded-3xl border-2 border-azul bg-white p-4 sm:p-4.5 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]"
     >
       <div className="flex flex-col gap-1.5">
         <label htmlFor={sId} className="text-sm font-bold">
@@ -48,7 +48,7 @@ export function QuickBooking() {
           ))}
         </select>
       </div>
-      <button type="submit" className="min-h-12 cursor-pointer rounded-xl bg-azul px-5 font-bold whitespace-nowrap text-white hover:bg-azul-hover">
+      <button type="submit" className="min-h-12 cursor-pointer rounded-xl bg-azul px-5 font-bold whitespace-nowrap text-white hover:bg-azul-hover md:col-span-2 lg:col-span-1">
         Pide cita
       </button>
     </form>
