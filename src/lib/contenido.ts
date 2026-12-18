@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { connection } from "next/server";
 import { getPayload } from "payload";
 import config from "@payload-config";
 import { marcas as marcasEstaticas, posts as postsEstaticos } from "@/lib/data";
@@ -33,6 +34,8 @@ async function cms() {
 }
 
 export const marcasPublicas = cache(async (): Promise<MarcaPublica[]> => {
+  // Payload usa Date.now(). Con Cache Components eso no puede ocurrir en el prerender.
+  await connection();
   try {
     const payload = await cms();
     const { docs } = await payload.find({ collection: "marcas", limit: 200, pagination: false });
@@ -55,6 +58,7 @@ export const marcaPublica = cache(async (slug: string): Promise<MarcaPublica | n
 });
 
 export const publicacionesPublicas = cache(async (): Promise<PublicacionPublica[]> => {
+  await connection();
   try {
     const payload = await cms();
     const { docs } = await payload.find({ collection: "comunidad", limit: 100, sort: "-createdAt", pagination: false });
@@ -83,6 +87,7 @@ export const publicacionPublica = cache(async (slug: string): Promise<Publicacio
 });
 
 export const sorteosPublicos = cache(async (): Promise<{ actual: SorteoPublico | null; anteriores: SorteoPublico[] }> => {
+  await connection();
   try {
     const payload = await cms();
     const { docs } = await payload.find({ collection: "sorteos", limit: 50, sort: "-createdAt", pagination: false });

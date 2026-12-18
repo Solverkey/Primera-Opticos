@@ -2,22 +2,23 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { publicacionPublica, publicacionesPublicas } from "@/lib/contenido";
+import { posts } from "@/lib/data";
+import { publicacionPublica } from "@/lib/contenido";
+import { slugify } from "@/lib/slug";
 import { ButtonLink, Eyebrow } from "@/components/ui";
 
-export async function generateStaticParams() {
-  const lista = await publicacionesPublicas();
-  return lista.map((post) => ({ publicacion: post.slug }));
+export function generateStaticParams() {
+  return posts.map((post) => ({ publicacion: slugify(post.titulo) }));
 }
 
 export async function generateMetadata(props: PageProps<"/comunidad/[publicacion]">): Promise<Metadata> {
   const { publicacion: slug } = await props.params;
-  const post = await publicacionPublica(slug);
+  const post = posts.find((item) => slugify(item.titulo) === slug);
   if (!post) return { title: "Comunidad" };
   return {
     title: post.titulo,
-    description: post.resumen || `${post.titulo}. Comunidad de primera Ópticos en La Rioja.`,
-    alternates: { canonical: `/comunidad/${post.slug}` },
+    description: post.meta || `${post.titulo}. Comunidad de primera Ópticos en La Rioja.`,
+    alternates: { canonical: `/comunidad/${slug}` },
   };
 }
 

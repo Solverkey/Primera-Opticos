@@ -3,23 +3,22 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { marcas as marcasEstaticas } from "@/lib/data";
-import { marcaPublica, marcasPublicas } from "@/lib/contenido";
+import { marcaPublica } from "@/lib/contenido";
 import { slugify } from "@/lib/slug";
 import { ButtonLink, Eyebrow } from "@/components/ui";
 
-export async function generateStaticParams() {
-  const lista = await marcasPublicas();
-  return lista.map((marca) => ({ marca: marca.slug }));
+export function generateStaticParams() {
+  return marcasEstaticas.map((nombre) => ({ marca: slugify(nombre) }));
 }
 
 export async function generateMetadata(props: PageProps<"/marcas/[marca]">): Promise<Metadata> {
   const { marca: slug } = await props.params;
-  const marca = await marcaPublica(slug);
-  if (!marca) return { title: "Marcas" };
+  const nombre = marcasEstaticas.find((marca) => slugify(marca) === slug);
+  if (!nombre) return { title: "Marcas" };
   return {
-    title: `${marca.nombre} en La Rioja`,
-    description: `Monturas de ${marca.nombre} en los centros de primera Ópticos en Logroño, Calahorra y Arnedo.`,
-    alternates: { canonical: `/marcas/${marca.slug}` },
+    title: `${nombre} en La Rioja`,
+    description: `Monturas de ${nombre} en los centros de primera Ópticos en Logroño, Calahorra y Arnedo.`,
+    alternates: { canonical: `/marcas/${slug}` },
   };
 }
 
