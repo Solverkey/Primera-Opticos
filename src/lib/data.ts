@@ -1,8 +1,8 @@
 /**
  * Contenido de la web.
  *
- * De momento vive aquí como datos estáticos. Cuando se defina el alcance de
- * Payload, cada bloque se puede sustituir por una consulta a su colección
+ * Marcas, comunidad y sorteos se editan en Payload. Estos datos son la semilla
+ * y la reserva si la base no responde. El resto sigue aquí hasta que entre en el panel.
  * sin tocar los componentes (todos reciben estos mismos tipos).
  *
  * Los textos entre [CORCHETES] están pendientes de confirmar con el cliente.
@@ -416,7 +416,21 @@ export const marcas = [
   "ZeroRH+",
 ];
 
-/** La web actual no publica nombres del equipo: solo el oficio y los centros. */
+/**
+ * Cada persona del equipo. La foto es una ruta de `public`, por ejemplo `/img/equipo/nombre.jpg`.
+ * Vacío hasta que pasen nombres y fotos: no se inventan.
+ */
+export type Miembro = {
+  nombre: string;
+  oficio: string;
+  centro: string;
+  texto?: string;
+  foto?: string;
+};
+
+export const miembros: Miembro[] = [];
+
+/** Oficios del equipo. La ficha de cada persona vive en `miembros`. */
 export const equipo = [
   {
     titulo: "Óptica y optometría",
@@ -469,7 +483,7 @@ export const preguntas = [
 
 export const nav = [
   { label: "Servicios", href: "/servicios" },
-  { label: "Equipo", href: "/#equipo" },
+  { label: "Equipo", href: "/equipo" },
   { label: "Marcas", href: "/marcas" },
   { label: "Centros", href: "/centros" },
   { label: "Club Primera", href: "/club" },

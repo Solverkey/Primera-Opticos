@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { centros, equipo, lonasMarca, posts, preguntas, servicios } from "@/lib/data";
-import { ArrowIcon, BrandIcon, ButtonLink, Eyebrow, PhotoPlaceholder, Pill, SectionTitle } from "@/components/ui";
+import { Suspense } from "react";
+import { centros, lonasMarca, posts, preguntas, servicios } from "@/lib/data";
+import { ArrowIcon, BrandIcon, ButtonLink, Eyebrow, SectionTitle } from "@/components/ui";
 import { BrandLona } from "@/components/home/BrandLona";
+import { ComunidadDesdePayload, ComunidadInicio } from "@/components/comunidad/ComunidadInicio";
 import { QuickBooking } from "@/components/home/QuickBooking";
 
 /** Cada línea es un trozo de la frase, de grande a pequeño, para que se lea. */
@@ -157,21 +159,17 @@ export default function Home() {
       </section>
 
       {/* Equipo */}
-      <section id="equipo" className="scroll-mt-4 bg-celeste/10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-10 px-6 py-24">
-          <SectionTitle eyebrow="Equipo" title="Profesionales en los tres centros" />
-          <p className="max-w-2xl text-lg">
-            Más de 24.000 personas confían en el equipo de ópticos-optometristas y audiología. Formación continua, trato personal, y la red solidaria Ruta de la Luz.
-          </p>
-          <ul className="grid gap-5 md:grid-cols-3">
-            {equipo.map((area) => (
-              <li key={area.titulo} className="flex flex-col gap-3 rounded-3xl bg-white p-7">
-                <BrandIcon name={area.icono} />
-                <h3 className="text-[1.375rem] leading-tight font-bold">{area.titulo}</h3>
-                <p>{area.texto}</p>
-              </li>
-            ))}
-          </ul>
+      <section className="bg-celeste/10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-24 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex max-w-2xl flex-col gap-4">
+            <SectionTitle eyebrow="Equipo" title="Profesionales en los tres centros" />
+            <p className="text-lg">
+              Más de 24.000 personas confían en el equipo de ópticos-optometristas y audiología. Formación continua, trato personal, y la red solidaria Ruta de la Luz.
+            </p>
+          </div>
+          <ButtonLink href="/equipo" className="shrink-0">
+            Más información
+          </ButtonLink>
         </div>
       </section>
 
@@ -266,27 +264,9 @@ export default function Home() {
         />
       </section>
 
-      {/* Comunidad */}
-      <section className="mx-auto flex max-w-7xl flex-col gap-8 px-6 pb-24">
-        <SectionTitle
-          eyebrow="Comunidad"
-          title="Consejos, jornadas y eventos"
-          action={
-            <Link href="/comunidad" className="font-bold">
-              Más información
-            </Link>
-          }
-        />
-        <div className="grid gap-6 md:grid-cols-3">
-          {posts.slice(0, 3).map((p) => (
-            <Link key={p.titulo} href={p.href} className="flex flex-col gap-3 text-azul no-underline">
-              <PhotoPlaceholder label={p.imagenAlt} className="aspect-[16/10] rounded-3xl" />
-              <Pill className="text-sm">{p.categoria}</Pill>
-              <span className="text-[1.375rem] leading-snug font-bold">{p.titulo}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <Suspense fallback={<ComunidadInicio posts={posts.slice(0, 3).map((p) => ({ titulo: p.titulo, href: p.href, categoria: p.categoria }))} />}>
+        <ComunidadDesdePayload />
+      </Suspense>
     </>
   );
 }

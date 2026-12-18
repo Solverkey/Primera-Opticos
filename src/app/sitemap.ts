@@ -1,10 +1,12 @@
 import type { MetadataRoute } from "next";
 import { centros, servicios } from "@/lib/data";
+import { marcasPublicas } from "@/lib/contenido";
 
 const BASE = "https://primeraopticoslarioja.es";
 
 /** Las landings ocultas (/l/…) no se incluyen a propósito. */
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const marcas = await marcasPublicas();
   const rutas = [
     "",
     "/centros",
@@ -12,6 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/servicios",
     ...servicios.map((servicio) => `/servicios/${servicio.slug}`),
     "/marcas",
+    ...marcas.map((marca) => `/marcas/${marca.slug}`),
+    "/equipo",
     "/pide-cita",
     "/club",
     "/sorteos",

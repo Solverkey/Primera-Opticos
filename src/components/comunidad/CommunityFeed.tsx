@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { posts, type Post } from "@/lib/data";
+import type { PublicacionPublica } from "@/lib/contenido-tipos";
 import { PhotoPlaceholder, Pill } from "@/components/ui";
 
 const CATS = ["Todo", "Consejos", "Jornadas", "Eventos", "Club"] as const;
 
-export function CommunityFeed() {
+export function CommunityFeed({ posts }: { posts: PublicacionPublica[] }) {
   const [cat, setCat] = useState<(typeof CATS)[number]>("Todo");
-  const list = cat === "Todo" ? posts : posts.filter((p: Post) => p.categoria === cat);
+  const list = cat === "Todo" ? posts : posts.filter((p) => p.categoria === cat);
 
   return (
     <section className="mx-auto flex max-w-7xl flex-col gap-7 px-6 pb-22" aria-labelledby="publicaciones">
@@ -36,10 +36,10 @@ export function CommunityFeed() {
       <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((p) => (
           <Link key={p.titulo} href={p.href} className="flex flex-col gap-3 text-azul no-underline">
-            <PhotoPlaceholder label={p.imagenAlt} className="aspect-[16/10] rounded-3xl" />
+            <PhotoPlaceholder label={p.titulo} className="aspect-[16/10] rounded-3xl" />
             <Pill className="text-sm">{p.categoria}</Pill>
             <strong className="text-[1.375rem] leading-snug">{p.titulo}</strong>
-            <span className="text-gris">{p.meta}</span>
+            {p.resumen && <span>{p.resumen}</span>}
           </Link>
         ))}
       </div>

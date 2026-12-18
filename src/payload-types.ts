@@ -68,6 +68,9 @@ export interface Config {
   blocks: {};
   collections: {
     users: User;
+    marcas: Marca;
+    comunidad: Comunidad;
+    sorteos: Sorteo;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -76,6 +79,9 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
+    marcas: MarcasSelect<false> | MarcasSelect<true>;
+    comunidad: ComunidadSelect<false> | ComunidadSelect<true>;
+    sorteos: SorteosSelect<false> | SorteosSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -142,6 +148,76 @@ export interface User {
   collection: 'users';
 }
 /**
+ * Cada marca abre su ficha en /marcas/nombre.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "marcas".
+ */
+export interface Marca {
+  id: number;
+  nombre: string;
+  /**
+   * Se rellena con el nombre si lo dejas vacío.
+   */
+  slug: string;
+  /**
+   * Lo que se lee al entrar en la marca. Si está vacío, la ficha solo dice que está en los tres centros.
+   */
+  texto?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Consejos, jornadas y eventos de la página Comunidad.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "comunidad".
+ */
+export interface Comunidad {
+  id: number;
+  titulo: string;
+  /**
+   * Se rellena con el título si lo dejas vacío.
+   */
+  slug: string;
+  categoria: 'Consejos' | 'Jornadas' | 'Eventos' | 'Club';
+  resumen?: string | null;
+  cuerpo?: string | null;
+  /**
+   * Si lo rellenas, la tarjeta abre esta dirección. Si no, abre /comunidad/slug.
+   */
+  enlace?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * El sorteo marcado como activo es el que sale en la página. El premio y las fechas se escriben aquí cuando estén cerrados.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sorteos".
+ */
+export interface Sorteo {
+  id: number;
+  titulo: string;
+  /**
+   * Se rellena con el título si lo dejas vacío.
+   */
+  slug: string;
+  premio?: string | null;
+  hasta?: string | null;
+  bases?: string | null;
+  ganador?: string | null;
+  /**
+   * Solo uno debe estar marcado. Es el que se enseña en /sorteos.
+   */
+  activo?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -164,10 +240,23 @@ export interface PayloadKv {
  */
 export interface PayloadLockedDocument {
   id: number;
-  document?: {
-    relationTo: 'users';
-    value: number | User;
-  } | null;
+  document?:
+    | ({
+        relationTo: 'users';
+        value: number | User;
+      } | null)
+    | ({
+        relationTo: 'marcas';
+        value: number | Marca;
+      } | null)
+    | ({
+        relationTo: 'comunidad';
+        value: number | Comunidad;
+      } | null)
+    | ({
+        relationTo: 'sorteos';
+        value: number | Sorteo;
+      } | null);
   globalSlug?: string | null;
   user: {
     relationTo: 'users';
@@ -232,6 +321,49 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "marcas_select".
+ */
+export interface MarcasSelect<T extends boolean = true> {
+  nombre?: T;
+  slug?: T;
+  texto?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "comunidad_select".
+ */
+export interface ComunidadSelect<T extends boolean = true> {
+  titulo?: T;
+  slug?: T;
+  categoria?: T;
+  resumen?: T;
+  cuerpo?: T;
+  enlace?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sorteos_select".
+ */
+export interface SorteosSelect<T extends boolean = true> {
+  titulo?: T;
+  slug?: T;
+  premio?: T;
+  hasta?: T;
+  bases?: T;
+  ganador?: T;
+  activo?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
